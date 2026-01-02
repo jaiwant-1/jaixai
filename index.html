@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAIxAI – Your AI Brother</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg,#f5f9ff,#ffffff);
+    color: #1f2937;
+}
+
+/* Header */
+header {
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+    color: #3b82f6;
+}
+.btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+.primary {
+    background: linear-gradient(90deg,#3b82f6,#ec4899);
+    color: white;
+}
+
+/* Hero */
+.hero {
+    padding: 50px 20px;
+    text-align: center;
+}
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+.hero span {
+    color: #3b82f6;
+}
+.hero p {
+    max-width: 500px;
+    margin: auto;
+    color: #6b7280;
+}
+.hero-buttons {
+    margin-top: 25px;
+}
+
+/* Sections */
+.section {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+.section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 16px;
+}
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* Chat Demo */
+.chat-box {
+    max-width: 420px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+.chat-header {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+}
+.chat {
+    padding: 14px;
+    height: 220px;
+    overflow-y: auto;
+}
+.msg {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    max-width: 80%;
+}
+.ai {
+    background: #eef2ff;
+}
+.user {
+    background: #3b82f6;
+    color: white;
+    margin-left: auto;
+}
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+.chat-input button {
+    margin-left: 8px;
+    border-radius: 10px;
+    border: none;
+    padding: 10px 14px;
+    background: #3b82f6;
+    color: white;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JAIxAI</div>
+    <button class="btn primary">Start Chatting</button>
+</header>
+
+<section class="hero">
+    <h1>Meet <span>JAIxAI</span><br>Your AI Brother</h1>
+    <p>Your personal AI companion — supportive, friendly, and always there when you need help or motivation.</p>
+    <div class="hero-buttons">
+        <button class="btn primary">Start Chatting</button>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Why JAIxAI is Different</h2>
+    <div class="cards">
+        <div class="card">🤍 Caring & Supportive<br><small>Like a real brother</small></div>
+        <div class="card">💬 Friendly & Casual<br><small>No robotic replies</small></div>
+        <div class="card">⚡ Smart & Confident<br><small>Helps you grow</small></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Try JAIxAI Now</h2>
+
+    <div class="chat-box">
+        <div class="chat-header">JAIxAI • Online</div>
+        <div class="chat" id="chat">
+            <div class="msg ai">Hey! I’m JAIxAI 😊 How can I help you today?</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="input" placeholder="Type your message...">
+            <button onclick="send()">➤</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 JAIxAI • Your Personal AI Companion
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const replies = [
+  "I’m here for you 🤍",
+  "You’ve got this 💪",
+  "Tell me more, bro 🙂",
+  "That sounds important.",
+  "I’ll always try to help you."
+];
+
+function send() {
+    const input = document.getElementById("input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    chat.innerHTML += `<div class="msg user">${text}</div>`;
+    input.value = "";
+
+    setTimeout(() => {
+        const r = replies[Math.floor(Math.random()*replies.length)];
+        chat.innerHTML += `<div class="msg ai">${r}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 700);
+}
+</script>
+
+</body>
+</html>
